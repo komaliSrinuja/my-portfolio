@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komali Srinuja Kudipudi — Data Scientist & ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080B12;
+  --bg-2:#0D1119;
+  --panel:rgba(255,255,255,0.04);
+  --panel-border:rgba(255,255,255,0.08);
+  --text:#E7ECF3;
+  --text-dim:#8C97A8;
+  --accent:#5EEAD4;       /* teal — "signal" */
+  --accent-2:#F7B955;     /* amber — "label" */
+  --accent-3:#7C9EFF;     /* indigo — secondary */
+  --grid-line:rgba(255,255,255,0.045);
+  --mono:'JetBrains Mono', monospace;
+  --display:'Space Grotesk', sans-serif;
+  --body:'Inter', sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(94,234,212,0.08), transparent 60%),
+    radial-gradient(800px 500px at 90% 10%, rgba(124,158,255,0.07), transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* faint engineering grid backdrop */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:64px 64px;
+  pointer-events:none;
+  z-index:0;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+}
+.wrap{max-width:1120px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+::selection{background:rgba(94,234,212,0.25); color:#fff;}
+a{color:inherit; text-decoration:none;}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(16px) saturate(140%);
+  background:rgba(8,11,18,0.6);
+  border-bottom:1px solid var(--panel-border);
+}
+nav .wrap{display:flex; align-items:center; justify-content:space-between; height:68px;}
+.logo{font-family:var(--mono); font-size:17px; font-weight:600; letter-spacing:0.5px; color:var(--text); text-transform:uppercase;}
+.logo span{color:var(--accent);}
+.navlinks{display:flex; gap:30px; font-size:14px; color:var(--text-dim);}
+.navlinks a{position:relative; padding:4px 0; transition:color .25s;}
+.navlinks a:hover{color:var(--text);}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--accent);transition:width .25s;}
+.navlinks a:hover::after{width:100%;}
+.nav-cta{
+  font-family:var(--mono); font-size:13px; padding:8px 16px;
+  border:1px solid var(--accent); color:var(--accent); border-radius:6px;
+  transition:all .25s;
+}
+.nav-cta:hover{background:var(--accent); color:#06110E;}
+
+/* ---------- HERO ---------- */
+.hero{padding:96px 0 80px; position:relative;}
+.eyebrow{
+  font-family:var(--mono); font-size:12.5px; color:var(--accent-2);
+  letter-spacing:1.5px; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-2); box-shadow:0 0 12px var(--accent-2); animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero h1{
+  font-family:var(--display); font-weight:700;
+  font-size:clamp(36px, 5.2vw, 64px); line-height:1.08; letter-spacing:-1px;
+  max-width:880px;
+}
+.hero h1 .grad{
+  background:linear-gradient(95deg, var(--accent) 0%, var(--accent-3) 60%, var(--accent-2) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero-sub{
+  margin-top:24px; max-width:620px; color:var(--text-dim); font-size:17px;
+}
+.hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;}
+.stat-row{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+.stat-chip{
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:10px;
+  padding:14px 18px; min-width:130px; backdrop-filter:blur(10px);
+}
+.stat-chip .num{font-family:var(--mono); font-size:22px; color:var(--accent); font-weight:600;}
+.stat-chip .lbl{font-size:12px; color:var(--text-dim); margin-top:2px;}
+.hero-actions{display:flex; gap:14px; margin-top:38px; flex-wrap:wrap;}
+.btn-primary{
+  font-family:var(--mono); font-size:14px; background:var(--accent); color:#06110E;
+  padding:13px 24px; border-radius:8px; font-weight:600; transition:transform .2s, box-shadow .2s;
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(94,234,212,0.45);}
+.btn-ghost{
+  font-family:var(--mono); font-size:14px; border:1px solid var(--panel-border); color:var(--text);
+  padding:13px 24px; border-radius:8px; transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+/* signature: live "model" panel */
+.signal-panel{
+  background:linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+  border:1px solid var(--panel-border); border-radius:16px; padding:22px;
+  backdrop-filter:blur(14px); position:relative; overflow:hidden;
+}
+.signal-panel .head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+.signal-panel .head span{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); letter-spacing:1px;}
+.dots{display:flex; gap:6px;}
+.dots i{width:8px;height:8px;border-radius:50%; background:rgba(255,255,255,0.15); display:block;}
+svg.chart{width:100%; height:170px; display:block;}
+.metric-line{display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-top:12px; padding-top:12px; border-top:1px solid var(--panel-border);}
+.metric-line b{color:var(--accent);}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:88px 0; border-top:1px solid var(--panel-border); position:relative;}
+.sec-head{margin-bottom:46px; max-width:680px;}
+.sec-tag{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:1.5px; text-transform:uppercase;}
+.sec-title{font-family:var(--display); font-size:clamp(26px,3vw,36px); font-weight:600; margin-top:10px; letter-spacing:-0.5px;}
+.sec-desc{color:var(--text-dim); margin-top:12px; font-size:15.5px;}
+
+/* ---------- SKILLS ---------- */
+.skill-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.skill-card{
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:14px; padding:24px;
+  backdrop-filter:blur(10px); transition:border-color .25s, transform .25s;
+}
+.skill-card:hover{border-color:rgba(94,234,212,0.35); transform:translateY(-4px);}
+.skill-card .icon-row{display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.skill-card .idx{font-family:var(--mono); font-size:12px; color:var(--accent-2);}
+.skill-card h3{font-family:var(--display); font-size:17px; font-weight:600;}
+.tag-list{display:flex; flex-wrap:wrap; gap:8px;}
+.tag{
+  font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  border:1px solid var(--panel-border); padding:5px 10px; border-radius:6px;
+  transition:all .2s;
+}
+.tag:hover{color:var(--accent); border-color:var(--accent);}
+
+/* ---------- PROJECTS ---------- */
+.project-list{display:flex; flex-direction:column; gap:20px;}
+.project-card{
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:16px;
+  padding:30px; backdrop-filter:blur(10px); display:grid; grid-template-columns:1fr 1.6fr; gap:30px;
+  transition:border-color .3s;
+}
+.project-card:hover{border-color:rgba(124,158,255,0.35);}
+.proj-left .proj-tag{font-family:var(--mono); font-size:11.5px; color:var(--accent-3); text-transform:uppercase; letter-spacing:1px;}
+.proj-left h3{font-family:var(--display); font-size:21px; margin-top:8px; font-weight:600;}
+.proj-left .impact{
+  margin-top:16px; font-family:var(--mono); font-size:13px; background:rgba(94,234,212,0.07);
+  border:1px solid rgba(94,234,212,0.2); color:var(--accent); padding:10px 12px; border-radius:8px;
+}
+.proj-right .block-label{font-family:var(--mono); font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;}
+.proj-right .block{margin-bottom:14px;}
+.proj-right p{font-size:14.5px; color:#C7D0DE;}
+.stack-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+
+/* ---------- TIMELINE ---------- */
+.timeline{position:relative; padding-left:32px;}
+.timeline::before{content:"";position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--accent), transparent 90%);}
+.tl-item{position:relative; padding-bottom:42px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:"";position:absolute; left:-32px; top:4px; width:13px; height:13px; border-radius:50%; background:var(--bg); border:2px solid var(--accent);}
+.tl-date{font-family:var(--mono); font-size:12px; color:var(--accent-2);}
+.tl-item h3{font-family:var(--display); font-size:18px; margin-top:6px; font-weight:600;}
+.tl-item .org{color:var(--text-dim); font-size:13.5px; margin-top:2px;}
+.tl-item p{margin-top:10px; font-size:14.5px; color:#C7D0DE; max-width:620px;}
+
+.honor-box{
+  margin-top:36px; background:linear-gradient(135deg, rgba(247,185,85,0.08), rgba(94,234,212,0.05));
+  border:1px solid rgba(247,185,85,0.25); border-radius:14px; padding:24px 26px; display:flex; gap:18px; align-items:flex-start;
+}
+.honor-box .ico{font-family:var(--mono); font-size:22px; color:var(--accent-2);}
+.honor-box h4{font-family:var(--display); font-size:16px; font-weight:600;}
+.honor-box p{font-size:13.5px; color:var(--text-dim); margin-top:4px;}
+
+/* ---------- CERTS ---------- */
+.cert-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+.cert-card{
+  background:var(--panel); border:1px solid var(--panel-border); border-radius:12px; padding:20px;
+  backdrop-filter:blur(10px);
+}
+.cert-card .cert-org{font-family:var(--mono); font-size:11.5px; color:var(--accent); text-transform:uppercase; letter-spacing:1px;}
+.cert-card h4{font-family:var(--display); font-size:15.5px; margin-top:8px; font-weight:600;}
+
+/* ---------- README TEMPLATES ---------- */
+.readme-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+.readme-card{
+  background:#070A10; border:1px solid var(--panel-border); border-radius:14px; overflow:hidden;
+}
+.readme-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--panel-border); background:rgba(255,255,255,0.02);}
+.readme-bar i{width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.15);}
+.readme-bar span{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:6px;}
+.readme-body{padding:18px 20px; font-family:var(--mono); font-size:12.5px; color:#9FB0C3; white-space:pre-wrap; line-height:1.75;}
+.readme-body .h1{color:var(--accent); font-weight:600;}
+.readme-body .h2{color:var(--accent-2);}
+.readme-body .muted{color:#5A6678;}
+
+/* ---------- FOOTER / CONTACT ---------- */
+footer{padding:70px 0 50px;}
+.contact-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:30px;}
+.contact-grid h2{font-family:var(--display); font-size:clamp(28px,3.6vw,42px); font-weight:700; max-width:560px;}
+.contact-links{display:flex; gap:16px; flex-wrap:wrap;}
+.contact-links a{
+  font-family:var(--mono); font-size:13.5px; border:1px solid var(--panel-border); padding:11px 18px;
+  border-radius:8px; transition:all .2s;
+}
+.contact-links a:hover{border-color:var(--accent); color:var(--accent);}
+.foot-note{margin-top:60px; font-family:var(--mono); font-size:12px; color:var(--text-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--panel-border); padding-top:24px;}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr;}
+  .skill-grid{grid-template-columns:1fr 1fr;}
+  .project-card{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:1fr;}
+  .readme-grid{grid-template-columns:1fr;}
+  .navlinks{display:none;}
+}
+@media (max-width:560px){
+  .skill-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">komali srinuja<span> kudipudi</span></div>
+    <div class="navlinks">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Hire Me →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Open to Data Science / ML Roles · 2026 Graduate</div>
+      <h1>Turning raw data into <span class="grad">decisions that scale.</span></h1>
+      <p class="hero-sub">I'm Komali Srinuja Kudipudi, a B.Tech Data Science engineer (CGPA 8.9) who builds predictive models and AI-driven products end-to-end — from messy datasets to deployed dashboards. My work spans environmental analytics, NLP, and classification systems engineered for measurable, real-world impact.</p>
+
+      <div class="stat-row">
+        <div class="stat-chip"><div class="num">8.9</div><div class="lbl">CGPA · CSE (Data Science)</div></div>
+        <div class="stat-chip"><div class="num">4+</div><div class="lbl">End-to-End ML Projects</div></div>
+        <div class="stat-chip"><div class="num">2</div><div class="lbl">Data Science Internships</div></div>
+        <div class="stat-chip"><div class="num">3</div><div class="lbl">Industry Certifications</div></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="#projects">View Project Case Studies</a>
+        <a class="btn-ghost" href="https://drive.google.com/file/d/1JByqOwK9w_949aChz0acxbmPyloDalq0/view?usp=sharing">Download Résumé</a>
+      </div>
+    </div>
+
+    <div class="signal-panel">
+      <div class="head">
+        <span>model_performance.live</span>
+        <div class="dots"><i></i><i></i><i></i></div>
+      </div>
+      <svg class="chart" viewBox="0 0 320 170" fill="none">
+        <line x1="0" y1="40" x2="320" y2="40" stroke="rgba(255,255,255,0.06)"/>
+        <line x1="0" y1="85" x2="320" y2="85" stroke="rgba(255,255,255,0.06)"/>
+        <line x1="0" y1="130" x2="320" y2="130" stroke="rgba(255,255,255,0.06)"/>
+        <polyline points="0,150 30,140 60,120 90,128 120,95 150,100 180,70 210,75 240,48 270,52 300,30 320,28"
+          fill="none" stroke="#5EEAD4" stroke-width="2.5"/>
+        <polyline points="0,150 30,140 60,120 90,128 120,95 150,100 180,70 210,75 240,48 270,52 300,30 320,28 320,170 0,170"
+          fill="url(#g1)" stroke="none" opacity="0.5"/>
+        <polyline points="0,160 30,150 60,150 90,135 120,138 150,115 180,118 210,95 240,98 270,75 300,70 320,60"
+          fill="none" stroke="#7C9EFF" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="metric-line"><span>Validation Accuracy</span><b>94.2%</b></div>
+      <div class="metric-line"><span>Feature Set</span><b>Optimized · 18 vars</b></div>
+      <div class="metric-line"><span>Status</span><b>Deployed</b></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// Technical Taxonomy</div>
+      <h2 class="sec-title">A toolkit built for the full ML lifecycle</h2>
+      <p class="sec-desc">From raw data acquisition to model deployment — organized by where each skill fits in the pipeline.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="icon-row"><span class="idx">01</span><h3>Core Languages</h3></div>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span>
+          <span class="tag">C</span><span class="tag">HTML</span><span class="tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon-row"><span class="idx">02</span><h3>Machine & Deep Learning</h3></div>
+        <div class="tag-list">
+          <span class="tag">Predictive Modeling</span><span class="tag">Feature Engineering</span>
+          <span class="tag">Model Evaluation</span><span class="tag">Transfer Learning</span>
+          <span class="tag">Scikit-Learn</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon-row"><span class="idx">03</span><h3>Data Analytics & Visualization</h3></div>
+        <div class="tag-list">
+          <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+          <span class="tag">Power BI</span><span class="tag">Excel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon-row"><span class="idx">04</span><h3>Data Engineering & Prep</h3></div>
+        <div class="tag-list">
+          <span class="tag">Data Preprocessing</span><span class="tag">EDA</span>
+          <span class="tag">Statistical Analysis</span><span class="tag">Data Cleaning</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon-row"><span class="idx">05</span><h3>Applied Domains</h3></div>
+        <div class="tag-list">
+          <span class="tag">NLP / Summarization</span><span class="tag">Environmental Analytics</span>
+          <span class="tag">Financial Risk Modeling</span><span class="tag">Computer Vision</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon-row"><span class="idx">06</span><h3>Delivery & Tooling</h3></div>
+        <div class="tag-list">
+          <span class="tag">Flask</span><span class="tag">Dashboards</span>
+          <span class="tag">Version Control</span><span class="tag">Model Deployment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// Project Case Studies</div>
+      <h2 class="sec-title">Problem-first, not portfolio-filler</h2>
+      <p class="sec-desc">Each project below maps to a real business or environmental problem, the stack used to solve it, and the measurable outcome delivered.</p>
+    </div>
+
+    <div class="project-list">
+
+      <div class="project-card">
+        <div class="proj-left">
+          <div class="proj-tag">Environmental AI · Flagship</div>
+          <h3>Ecosense AI</h3>
+          <div class="impact">Impact: Real-time carbon footprint scoring + AI-personalized green actions</div>
+        </div>
+        <div class="proj-right">
+          <div class="block">
+            <div class="block-label">Problem</div>
+            <p>Individuals and small businesses lack an accessible way to measure and reduce their daily carbon footprint, leading to unchecked emissions and no actionable path to improvement.</p>
+          </div>
+          <div class="block">
+            <div class="block-label">Solution & Tech Stack</div>
+            <p>Built an interactive dashboard with custom emission-calculation algorithms across energy, travel, and consumption categories, paired with an AI recommendation engine for personalized green actions.</p>
+            <div class="stack-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Power BI</span><span class="tag">Recommendation Logic</span></div>
+          </div>
+          <div class="block">
+            <div class="block-label">Quantifiable Outcome</div>
+            <p>Reduced manual footprint estimation effort by automating emission calculations across multiple lifestyle categories, while surfacing prioritized, actionable reduction recommendations per user profile.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-left">
+          <div class="proj-tag">NLP · Web App</div>
+          <h3>Text & URL Summarizer</h3>
+          <div class="impact">Impact: Condenses long-form text/URLs into key insights in seconds</div>
+        </div>
+        <div class="proj-right">
+          <div class="block">
+            <div class="block-label">Problem</div>
+            <p>Information overload makes it time-consuming to extract key insights from long articles, reports, and web pages — slowing down research and decision-making.</p>
+          </div>
+          <div class="block">
+            <div class="block-label">Solution & Tech Stack</div>
+            <p>Developed a Flask web application that accepts raw text or URLs and generates concise, coherent summaries using the BART transformer model for abstractive summarization.</p>
+            <div class="stack-row"><span class="tag">Flask</span><span class="tag">BART (Transformer)</span><span class="tag">Python</span><span class="tag">NLP</span></div>
+          </div>
+          <div class="block">
+            <div class="block-label">Quantifiable Outcome</div>
+            <p>Cut average reading time per article by condensing multi-paragraph content into a few summary sentences, deployed as a usable end-to-end web tool.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-left">
+          <div class="proj-tag">FinTech · Classification</div>
+          <h3>Home Loan Prediction</h3>
+          <div class="impact">Impact: Automated, data-driven loan eligibility decisions</div>
+        </div>
+        <div class="proj-right">
+          <div class="block">
+            <div class="block-label">Problem</div>
+            <p>Manual loan approval processes are slow and inconsistent, increasing risk of human bias and delayed decision-making for financial institutions.</p>
+          </div>
+          <div class="block">
+            <div class="block-label">Solution & Tech Stack</div>
+            <p>Engineered and compared multiple ML classification models on applicant financial and demographic data to predict loan approval likelihood with high reliability.</p>
+            <div class="stack-row"><span class="tag">Scikit-Learn</span><span class="tag">Feature Engineering</span><span class="tag">Python</span><span class="tag">Model Evaluation</span></div>
+          </div>
+          <div class="block">
+            <div class="block-label">Quantifiable Outcome</div>
+            <p>Benchmarked multiple classifiers against precision, recall, and accuracy metrics to select the highest-performing model for consistent eligibility predictions.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-left">
+          <div class="proj-tag">Computer Vision · Deep Learning</div>
+          <h3>Rice Grain Type Classification</h3>
+          <div class="impact">Impact: Automated, high-accuracy grain quality sorting</div>
+        </div>
+        <div class="proj-right">
+          <div class="block">
+            <div class="block-label">Problem</div>
+            <p>Manual classification of rice grain varieties is labor-intensive and error-prone, creating bottlenecks in agricultural quality control and supply chains.</p>
+          </div>
+          <div class="block">
+            <div class="block-label">Solution & Tech Stack</div>
+            <p>Built an image classification pipeline using deep learning and transfer learning on pre-trained CNN architectures to identify rice grain types from image data.</p>
+            <div class="stack-row"><span class="tag">Deep Learning</span><span class="tag">Transfer Learning</span><span class="tag">Python</span><span class="tag">CNNs</span></div>
+          </div>
+          <div class="block">
+            <div class="block-label">Quantifiable Outcome</div>
+            <p>Leveraged transfer learning to achieve strong classification performance with limited training data and reduced training time versus a model built from scratch.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="readme">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// GitHub Documentation</div>
+      <h2 class="sec-title">README templates for recruiter-grade repos</h2>
+      <p class="sec-desc">Ready-to-use structures for the Ecosense AI and BART Summarizer repositories — copy directly into GitHub.</p>
+    </div>
+    <div class="readme-grid">
+      <div class="readme-card">
+        <div class="readme-bar"><i></i><i></i><i></i><span>README.md — ecosense-ai</span></div>
+        <div class="readme-body"><span class="h1"># 🌍 Ecosense AI</span>
+<span class="muted">Carbon Footprint Estimator with Green Action Recommender</span>
+
+<span class="h2">## Problem</span>
+Individuals lack an accessible way to measure
+and act on their carbon footprint.
+
+<span class="h2">## Features</span>
+- Real-time emission calculation engine
+- Interactive analytics dashboard
+- AI-powered personalized green recommendations
+
+<span class="h2">## Tech Stack</span>
+Python · Pandas · Power BI · Custom ML Logic
+
+<span class="h2">## How It Works</span>
+1. User inputs lifestyle/consumption data
+2. Emission algorithms compute footprint score
+3. Recommendation engine ranks reduction actions
+
+<span class="h2">## Setup</span>
+git clone repo-url
+pip install -r requirements.txt
+python app.py
+
+<span class="h2">## Results</span>
+Automated footprint scoring across categories
+with prioritized action recommendations.
+
+<span class="h2">## Author</span>
+Komali Srinuja</div>
+      </div>
+
+      <div class="readme-card">
+        <div class="readme-bar"><i></i><i></i><i></i><span>README.md — bart-summarizer</span></div>
+        <div class="readme-body"><span class="h1"># 📝 Text & URL Summarizer</span>
+<span class="muted">Flask Web App powered by the BART Transformer</span>
+
+<span class="h2">## Problem</span>
+Long-form articles and URLs take too long to
+read for quick decision-making.
+
+<span class="h2">## Features</span>
+- Summarize raw text or any article URL
+- Abstractive summarization via BART model
+- Lightweight, fast Flask interface
+
+<span class="h2">## Tech Stack</span>
+Flask · Hugging Face BART · Python · NLP
+
+<span class="h2">## How It Works</span>
+1. User submits text or URL
+2. Content is parsed and pre-processed
+3. BART model generates abstractive summary
+
+<span class="h2">## Setup</span>
+git clone repo-url
+pip install -r requirements.txt
+flask run
+
+<span class="h2">## Results</span>
+Multi-paragraph content condensed into
+concise, coherent summaries in seconds.
+
+<span class="h2">## Author</span>
+Komali Srinuja</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// Experience & Milestones</div>
+      <h2 class="sec-title">From classroom to client-ready data products</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2025</div>
+        <h3>Data Science Intern</h3>
+        <div class="org">SkillDzire</div>
+        <p>Built and validated machine learning models end-to-end, with a strong focus on real-world data preprocessing — handling missing values, outliers, and feature transformations to improve model readiness.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2024</div>
+        <h3>Data Science Analytics Intern</h3>
+        <div class="org">Istudio</div>
+        <p>Conducted exploratory data analysis (EDA) and predictive modeling on business datasets, translating statistical findings into clear, actionable business insights for stakeholders.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022 — 2026</div>
+        <h3>B.Tech, Computer Science & Engineering (Data Science)</h3>
+        <div class="org">Sasi Institute of Technology and Engineering · CGPA 8.9</div>
+        <p>Specialized coursework and applied projects across machine learning, statistical analysis, and data engineering.</p>
+      </div>
+    </div>
+
+    <div class="honor-box">
+      <div class="ico">🏆</div>
+      <div>
+        <h4>All India Hackathon — 2024</h4>
+        <p>Selected to compete at a national level, building and presenting a data-driven solution under time-constrained, high-pressure conditions alongside top engineering talent across India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// Verified Credentials</div>
+      <h2 class="sec-title">Certifications backing the skill set</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-org">IBM SkillsBuild</div>
+        <h4>Python for Data Science</h4>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">CodeChef</div>
+        <h4>Learn SQL</h4>
+      </div>
+      <div class="cert-card">
+        <div class="cert-org">Cisco Networking Academy</div>
+        <h4>Data Analytics Essentials</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <h2>Let's turn your data into your next competitive advantage.</h2>
+      <div class="contact-links">
+        <a href="mailto:komalikudipudi23@gmail.com">Email →</a>
+        <a href="https://www.linkedin.com/in/komali-srinuja-kudipudi-b76756280?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn →</a>
+        <a href="https://github.com/komaliSrinuja">GitHub →</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Komali Srinuja Kudipudi · B.Tech CSE (Data Science) · 2026</span>
+      <span>Built with intent — not a template.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
